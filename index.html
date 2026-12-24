@@ -3,98 +3,315 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Merge Pilot: Docker downloads</title>
-<meta name="description" content="Download Merge Pilot for Docker: every version with its SHA-256, and the commands to install, upgrade and back it up.">
+<title>Merge Pilot Archive: install with Docker or Kubernetes</title>
+<meta name="description" content="Downloads for Merge Pilot: the Docker package of every version with its SHA-256, the Helm chart, and the commands to install, sign in, upgrade and back up.">
 <link rel="canonical" href="https://archive.merge-pilot.com/">
 <link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preload" href="assets/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('assets/atkinson-next-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-:root { --ground: #f3f5f8; --paper: #fff; --strong: #0b2447; --body: #33435a; --rule: #c9cfdb; --link: #1e5a9a; --action: #d14e00; --field: #092747; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --ground: #0b1a2e; --paper: #0e2038; --strong: #eef2f8; --body: #b9c6d8; --rule: #2a3f5c; --link: #8db7e6; --action: #f08a4b; --field: #061325; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ground); color: var(--body); font: 400 17px/1.6 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-header .wrap { display: flex; align-items: center; gap: 10px; padding-block: 20px; }
-header img { width: 32px; height: 32px; }
-header b { color: var(--strong); font-size: 1.15rem; }
-header a:last-child { margin-left: auto; }
-h1 { color: var(--strong); font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 36px 0 12px; }
-h2 { color: var(--strong); font-size: 1.35rem; margin: 44px 0 8px; }
-p, ul, ol { margin: 0 0 14px; }
-ul, ol { padding-left: 22px; }
-a { color: var(--link); text-underline-offset: 3px; }
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; src: url('assets/atkinson-mono-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  --navy: #092747; --ink: #0b2447; --body: #33435a; --muted: #56657b; --mist: #d6deec;
+  --signal: #f08a3c; --action: #d14e00; --pale: #e6ebf3; --code: #f3f5f8; --line: #d5dae4; --white: #fff;
+  --sans: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --gutter: 48px; color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--body); font: 400 16px/1.55 var(--sans); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+h1, h2, h3 { color: var(--ink); font-weight: 700; text-wrap: balance; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-code { font: .92em/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-.cmd { position: relative; background: var(--field); border-radius: 8px; margin: 0 0 14px; }
-.cmd pre { margin: 0; padding: 18px 84px 18px 18px; overflow-x: auto; color: #e6edf6; }
-.cmd code { overflow-wrap: normal; }
-.cmd button { position: absolute; top: 10px; right: 10px; font: 600 .85rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #fff; background: #23456b; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-@media (max-width: 700px) { .cmd pre { padding: 50px 18px 18px; } }
-.cmd button:hover { background: #2f5a8a; }
-.versions { list-style: none; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
-.versions li { padding: 14px 18px; border-top: 1px solid var(--rule); }
-.versions li:first-child { border-top: 0; }
-.versions .v { font-weight: 700; margin-right: 10px; }
-.versions code { display: block; font-size: .8rem; }
-footer { border-top: 1px solid var(--rule); margin-top: 56px; padding: 22px 0 40px; font-size: .95rem; }
+a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--action); }
+a:hover { color: var(--action); }
+strong { color: var(--ink); }
+code { font: 400 .9em/1.4 var(--mono); background: var(--code); color: var(--ink); padding: 1px 5px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 5; background: var(--ink); color: var(--white); padding: 10px 14px; font-weight: 700; }
+.skip:focus { top: 12px; color: var(--white); }
+.wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--gutter); }
+
+.top-row { min-height: 64px; display: flex; align-items: center; gap: 10px 40px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; }
+.brand span { font-weight: 400; color: var(--muted); }
+.top nav { display: flex; gap: 6px 28px; }
+.top nav a, .top-gh { text-decoration: none; font-size: 15px; }
+.top nav a:hover, .top-gh:hover { text-decoration: underline; }
+.top-gh { margin-left: auto; font-weight: 700; }
+
+.band-main { background: var(--navy); padding: 34px 0 38px; }
+.band-main h1 { color: var(--white); font-size: clamp(32px, 3.8vw, 54px); line-height: 1.1; letter-spacing: -.01em; }
+.band-main :focus-visible { outline-color: var(--signal); outline-offset: 3px; }
+.signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.sign { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 16px; min-height: 92px; padding: 0 0 0 20px; text-align: left; cursor: pointer; font: inherit; color: var(--white); background: transparent; border: 2px solid var(--white); border-radius: 0; transition: background-color .18s; }
+.sign:hover { background: rgba(255, 255, 255, .1); }
+.sign-text { align-self: center; padding: 14px 0; }
+.sign-label { display: block; font-size: 23px; line-height: 1.15; font-weight: 700; }
+.sign-sub { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; }
+.sign-arrow { display: grid; place-items: center; background: var(--white); color: var(--ink); }
+.sign-arrow svg { width: 30px; height: 30px; transition: transform .24s; }
+.sign[aria-selected="true"] { background: var(--white); color: var(--ink); }
+.sign[aria-selected="true"] .sign-arrow { background: var(--signal); }
+.sign[aria-selected="true"] .sign-arrow svg { transform: rotate(90deg); }
+
+.band-pale { background: var(--pale); }
+.band-row { min-height: 76px; padding-block: 14px; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; color: var(--ink); }
+.band-row label { font-size: 21px; font-weight: 700; }
+.band-row select { height: 44px; padding: 0 42px 0 14px; font: 700 15px/1 var(--mono); color: var(--white); cursor: pointer; border: 2px solid var(--ink); border-radius: 0; appearance: none; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23f08a3c' stroke-width='2.6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat; }
+
+.path { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding-block: 40px 72px; }
+.path-main { min-width: 0; }
+.path-main h2 { font-size: 30px; line-height: 1.2; }
+.path-main p, .path-main ol { margin: 10px 0; max-width: 72ch; }
+.steps { list-style: none; padding: 0; counter-reset: s; max-width: none !important; }
+.steps > li { counter-increment: s; position: relative; padding: 0 0 26px 52px; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: var(--white); font-weight: 700; }
+.steps { margin-top: 26px !important; }
+.path-main h3 { font-size: 21px; line-height: 32px; }
+.more { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 4px; }
+.more + .more { margin-top: 26px; }
+.cmd { position: relative; margin: 14px 0; border: 1px solid var(--line); background: var(--code); }
+.cmd pre { margin: 0; padding: 16px 18px; overflow-x: auto; font: 400 14px/1.75 var(--mono); color: var(--ink); }
+.cmd code { font: inherit; background: none; padding: 0; overflow-wrap: normal; }
+.cmd-bar { display: flex; justify-content: flex-end; padding: 6px 6px 0; }
+.cmd-bar + pre { padding-top: 2px; }
+.copy { height: 30px; padding: 0 14px; border: 0; background: var(--ink); color: var(--white); font: 700 14px/1 var(--sans); cursor: pointer; }
+.copy:hover { background: #1e3a5f; }
+.signin { display: grid; grid-template-columns: max-content minmax(0, 1fr); border: 2px solid var(--ink); margin: 14px 0; max-width: 72ch; }
+.signin dt, .signin dd { padding: 11px 18px; }
+.signin dt { font-weight: 700; color: var(--ink); background: var(--pale); }
+.signin dt + dd + dt, .signin dt + dd + dt + dd { border-top: 1px solid var(--line); }
+.signin dd b { font: 700 16px/1.4 var(--mono); color: var(--ink); }
+.note { background: var(--pale); color: var(--ink); padding: 12px 16px; font-size: 15px; }
+
+aside { position: sticky; top: 24px; align-self: start; }
+aside h2 { font-size: 15px; margin-bottom: 10px; }
+aside h2:not(:first-child) { margin-top: 30px; }
+aside ul { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+aside li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+
+.section { border-top: 1px solid var(--line); padding-block: 56px 64px; }
+.section h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; }
+.section > .wrap > p { margin-top: 8px; max-width: 72ch; }
+table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+th { text-align: left; font-size: 14px; color: var(--muted); padding: 0 16px 8px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+td:first-child { font: 700 18px/1.3 var(--mono); color: var(--ink); white-space: nowrap; }
+.latest { margin-left: 10px; background: var(--ink); color: var(--white); font: 700 13px/1 var(--sans); padding: 4px 8px; vertical-align: 2px; }
+.sha { font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+td.nw { white-space: nowrap; }
+.dl { font-weight: 700; }
+.verify { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 28px; }
+.verify h3 { font-size: 21px; }
+.verify p { margin-top: 8px; }
+
+footer { border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 24px 32px; }
+.foot div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+@media (max-width: 1100px) { .path { grid-template-columns: minmax(0, 1fr); gap: 32px; } aside { position: static; } }
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+  .top nav { order: 3; width: 100%; }
+  .band-main { padding: 24px 0 26px; }
+  .signs, .verify { grid-template-columns: minmax(0, 1fr); }
+  .sign { min-height: 72px; grid-template-columns: minmax(0, 1fr) 52px; padding-left: 16px; }
+  .path { padding-block: 28px 48px; }
+  .path-main h2 { font-size: 24px; }
+  .steps > li { padding-left: 0; }
+  .steps > li::before { position: static; margin-bottom: 8px; }
+  .cmd pre { font-size: 13px; }
+  .signin { grid-template-columns: minmax(0, 1fr); }
+  .signin dt { padding-block: 6px; }
+  .signin dt + dd + dt + dd { border-top: 0; }
+  .section { padding-block: 40px 48px; }
+  thead { display: none; }
+  tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  td { display: block; border: 0; padding: 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="assets/logo-mark.png" alt=""><b>Merge Pilot</b><a href="https://www.merge-pilot.com">www.merge-pilot.com</a></div></header>
-<main class="wrap">
-<h1>Install Merge Pilot with Docker</h1>
-<p>Merge Pilot on one Linux host: the web interface over HTTPS, the backend, and a MongoDB with a password unless you use your own.</p>
+<a class="skip" href="#install">Skip to the install steps</a>
+<header class="top"><div class="wrap top-row">
+  <a class="brand" href="./"><img src="assets/logo-mark.png" alt="" width="32" height="32">Merge Pilot <span>Archive</span></a>
+  <nav aria-label="Sections"><a href="#install">Install</a><a href="#releases">Releases</a><a href="#verify">Verify</a></nav>
+  <a class="top-gh" href="https://github.com/CloudNativeWorks/merge-pilot-archive">GitHub</a>
+</div></header>
 
-<h2>Install</h2>
-<div class="cmd"><pre tabindex="0"><code>curl -fsSL https://archive.merge-pilot.com/get.sh | bash
-cd merge-pilot
-./install.sh --host merge-pilot.example.com</code></pre></div>
-<p>The first command downloads the newest version, checks its SHA-256 and unpacks it. The installer makes the secrets and a certificate, starts Merge Pilot and prints its address. Put the name or IP address of your host in place of <code>merge-pilot.example.com</code>.</p>
+<main>
+<section id="install" aria-labelledby="q">
+  <div class="band-main"><div class="wrap">
+    <h1 id="q">Where will Merge Pilot run?</h1>
+    <div class="signs" role="tablist" aria-labelledby="q">
+      <button type="button" class="sign" role="tab" id="tab-docker" aria-selected="true" aria-controls="docker"><span class="sign-text"><span class="sign-label">Docker</span><span class="sign-sub">One Linux host with Docker Compose</span></span><span class="sign-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></button>
+      <button type="button" class="sign" role="tab" id="tab-kubernetes" aria-selected="false" aria-controls="kubernetes" tabindex="-1"><span class="sign-text"><span class="sign-label">Kubernetes</span><span class="sign-sub">Your own cluster, with the Helm chart</span></span><span class="sign-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></button>
+    </div>
+  </div></div>
+  <div class="band-pale"><div class="wrap band-row"><label for="version">Merge Pilot version</label><select id="version"><option value="">Latest</option></select></div></div>
 
-<h2>What you need</h2>
-<ul>
-<li>A 64-bit Intel or AMD Linux host with 2 CPUs, 4 GB of memory and 30 GB of free disk. The bundled MongoDB needs a CPU with AVX.</li>
-<li>Docker Engine with the Compose plugin 2.24 or newer, and <code>openssl</code>.</li>
-<li>An address your people and your GitLab, GitHub or Jira reach the host at.</li>
-<li>A Merge Pilot license. <a href="https://www.merge-pilot.com/contact">Ask for one</a>.</li>
-</ul>
+  <div class="wrap path" id="docker" role="tabpanel" aria-labelledby="tab-docker">
+    <div class="path-main">
+      <h2>Install on a Linux host</h2>
+      <p>Everything runs in containers: the web interface over HTTPS, the backend and MongoDB. You do not install a database yourself.</p>
+      <ol class="steps">
+        <li><h3>Download</h3>
+          <p>Gets the package, checks its SHA-256 and unpacks it into <code>./merge-pilot</code>.</p>
+          <div class="cmd"><pre tabindex="0"><code>curl -fsSL https://archive.merge-pilot.com/get.sh | bash<span data-get></span></code></pre></div></li>
+        <li><h3>Install</h3>
+          <p>Put the name or IP address of your host in place of <code>merge-pilot.example.com</code>. The installer makes the secrets and a self-signed certificate, starts Merge Pilot and prints its address.</p>
+          <div class="cmd"><pre tabindex="0"><code>cd merge-pilot
+./install.sh --host merge-pilot.example.com</code></pre></div></li>
+        <li><h3>Sign in</h3>
+          <p>Open the address the installer printed. Until you use your own certificate, the browser warns about it.</p>
+          <dl class="signin"><dt>Username</dt><dd><b>admin</b></dd><dt>First password</dt><dd>Made for your installation. The command below shows it; you choose a new one at the first sign-in.</dd></dl>
+          <div class="cmd"><pre tabindex="0"><code>grep INITIAL_ADMIN_PASSWORD .env</code></pre></div></li>
+        <li><h3>Finish the setup</h3>
+          <p>In <strong>Settings &gt; License</strong>, activate your license: without one, merge requests are not processed. In <strong>Settings &gt; General</strong>, set the Application URL to the address above.</p>
+          <p class="note">Copy the file <code>.env</code> somewhere safe. It holds the encryption key: without it, neither the database nor a backup can be read.</p></li>
+      </ol>
+      <div class="more"><h3>Upgrade</h3>
+        <p>Run it in the folder that holds <code>merge-pilot</code>. It takes a backup first. Your settings, certificate and data stay.</p>
+        <div class="cmd"><pre tabindex="0"><code>(cd merge-pilot &amp;&amp; ./backup.sh)
+curl -fsSL https://archive.merge-pilot.com/get.sh | bash<span data-get></span>
+(cd merge-pilot &amp;&amp; ./install.sh)</code></pre></div></div>
+    </div>
+    <aside aria-label="About the Docker installation">
+      <h2>The host needs</h2>
+      <ul><li>64-bit Intel or AMD Linux</li><li>2 CPUs. On a virtual machine, set the CPU type to &ldquo;host&rdquo;: the MongoDB container needs AVX</li><li>4 GB of memory, 30 GB of free disk</li><li>Docker Engine with Compose 2.24 or newer, and <code>openssl</code></li><li>Port 443, or another you choose</li></ul>
+      <h2>Your data</h2>
+      <ul><li>MongoDB is included and has a password</li><li>The data is on a Docker volume on the host: it stays through restarts, upgrades and <code>docker compose down</code></li><li><code>docker compose down -v</code> deletes it</li></ul>
+      <h2>You also need</h2>
+      <ul><li>A Merge Pilot license. <a href="https://www.merge-pilot.com/contact">Ask for one</a></li></ul>
+      <h2>In the full guide</h2>
+      <ul><li><a href="https://github.com/CloudNativeWorks/merge-pilot-archive#install">Your own certificate or MongoDB</a></li><li><a href="https://github.com/CloudNativeWorks/merge-pilot-archive#everyday-commands">Backup, restore and logs</a></li><li><a href="https://github.com/CloudNativeWorks/merge-pilot-archive#settings">Proxy, and hosts without internet</a></li></ul>
+    </aside>
+  </div>
 
-<h2>Upgrade</h2>
-<p>From the folder that holds <code>merge-pilot</code>. Your settings, certificate and data stay.</p>
-<div class="cmd"><pre tabindex="0"><code>(cd merge-pilot &amp;&amp; ./backup.sh)
-curl -fsSL https://archive.merge-pilot.com/get.sh | bash
-(cd merge-pilot &amp;&amp; ./install.sh)</code></pre></div>
-<p>Your own certificate or MongoDB, backups, proxies and hosts without internet access are in the <a href="https://github.com/CloudNativeWorks/merge-pilot-archive#readme">full guide</a>.</p>
+  <div class="wrap path" id="kubernetes" role="tabpanel" aria-labelledby="tab-kubernetes" hidden>
+    <div class="path-main">
+      <h2>Install on Kubernetes</h2>
+      <p>The Helm chart, with your own MongoDB. Merge Pilot can run on more than one node.</p>
+      <ol class="steps">
+        <li><h3>Write your values</h3>
+          <p>Put your MongoDB address in place of the example. The user needs <code>readWrite</code> on the database <code>merge_pilot</code>.</p>
+          <div class="cmd"><pre tabindex="0"><code>cat &gt; values.yaml &lt;&lt;EOF
+backend:
+  secrets:
+    encryptionKey: "$(openssl rand -hex 32)"
+    mongodbUri: "mongodb://user:password@mongo-1:27017,mongo-2:27017/?replicaSet=rs0"
+EOF</code></pre></div>
+          <p class="note">Keep <code>values.yaml</code> somewhere safe. It holds the encryption key: without it, neither the database nor a backup can be read.</p></li>
+        <li><h3>Install</h3>
+          <p>At the end, Helm prints how to find the address.</p>
+          <div class="cmd"><pre tabindex="0"><code>helm install merge-pilot oci://ghcr.io/cloudnativeworks/charts/merge-pilot<span data-helm></span> \
+  -n merge-pilot --create-namespace -f values.yaml</code></pre></div></li>
+        <li><h3>Sign in</h3>
+          <dl class="signin"><dt>Username</dt><dd><b>admin</b></dd><dt>First password</dt><dd>Made for your installation. The command below shows it; you choose a new one at the first sign-in.</dd></dl>
+          <div class="cmd"><pre tabindex="0"><code>kubectl -n merge-pilot get secret merge-pilot-backend \
+  -o jsonpath='{.data.INITIAL_ADMIN_PASSWORD}' | base64 -d</code></pre></div></li>
+        <li><h3>Finish the setup</h3>
+          <p>In <strong>Settings &gt; License</strong>, activate your license: without one, merge requests are not processed. In <strong>Settings &gt; General</strong>, set the Application URL to the address people and your GitLab or GitHub use.</p></li>
+      </ol>
+      <div class="more"><h3>Only trying it out?</h3>
+        <p>This runs a single MongoDB in the cluster and needs a default StorageClass. That MongoDB has no password and no backups: do not use it in production.</p>
+        <div class="cmd"><pre tabindex="0"><code>helm install merge-pilot oci://ghcr.io/cloudnativeworks/charts/merge-pilot<span data-helm></span> \
+  -n merge-pilot --create-namespace \
+  --set mongodb.enabled=true --set backend.secrets.generateEncryptionKey=true</code></pre></div></div>
+      <div class="more"><h3>Upgrade</h3>
+        <p>Back up your MongoDB first. Your settings and the encryption key stay.</p>
+        <div class="cmd"><pre tabindex="0"><code>helm upgrade merge-pilot oci://ghcr.io/cloudnativeworks/charts/merge-pilot<span data-helm></span> \
+  -n merge-pilot --reset-then-reuse-values</code></pre></div></div>
+      <div class="more"><h3>Full guide</h3>
+        <p>Ingress, certificates, storage, backup and restore:</p>
+        <div class="cmd"><pre tabindex="0"><code>helm show readme oci://ghcr.io/cloudnativeworks/charts/merge-pilot<span data-helm></span></code></pre></div></div>
+    </div>
+    <aside aria-label="About the Kubernetes installation">
+      <h2>The cluster needs</h2>
+      <ul><li>Kubernetes 1.28 or newer</li><li>Helm 3.14 or newer</li><li>At least one amd64 node</li><li>Your own MongoDB 7 or newer</li></ul>
+      <h2>You also need</h2>
+      <ul><li>A Merge Pilot license. <a href="https://www.merge-pilot.com/contact">Ask for one</a></li></ul>
+    </aside>
+  </div>
+</section>
 
-<h2>Kubernetes</h2>
-<p>To run on more than one host, use the Helm chart. This prints its guide:</p>
-<div class="cmd"><pre tabindex="0"><code>helm show readme oci://ghcr.io/cloudnativeworks/charts/merge-pilot</code></pre></div>
+<section id="releases" class="section" aria-labelledby="releases-title"><div class="wrap">
+  <h2 id="releases-title">Releases</h2>
+  <p>Every version of the Docker package, newest first. Downloads need no login. The same list is in <a href="versions.json">versions.json</a>.</p>
+  <table><thead><tr><th scope="col">Version</th><th scope="col">Published</th><th scope="col">SHA-256</th><th scope="col">Package</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="4" style="font:inherit">Loading.</td></tr></tbody></table>
+</div></section>
 
-<h2>All versions</h2>
-<ul class="versions" id="versions"><li>Loading. The list is also in <a href="versions.json">versions.json</a>.</li></ul>
+<section id="verify" class="section" aria-labelledby="verify-title"><div class="wrap">
+  <h2 id="verify-title">Verify a download</h2>
+  <div class="verify">
+    <div><h3>With get.sh</h3><p><code>get.sh</code> compares the package with its SHA-256 before it unpacks anything, and stops when they differ. You can <a href="get.sh">read the script</a> first.</p></div>
+    <div><h3>By hand</h3><p>Download the package and its <code>.sha256</code> file, then compare them:</p>
+      <div class="cmd"><pre tabindex="0"><code id="by-hand">sha256sum -c merge-pilot-docker-*.tar.gz.sha256</code></pre></div></div>
+  </div>
+</div></section>
 </main>
-<footer><div class="wrap">Merge Pilot is a product of CloudNativeWorks. <a href="https://www.merge-pilot.com/contact">Contact</a></div></footer>
+
+<footer><div class="wrap foot"><span>Merge Pilot is a product of CloudNativeWorks.</span><div><a href="https://www.merge-pilot.com">www.merge-pilot.com</a><a href="https://www.merge-pilot.com/docs">Documentation</a><a href="https://www.merge-pilot.com/contact">Contact</a></div></div></footer>
+<p class="sr-only" aria-live="polite" id="live"></p>
+
 <script>
+const $ = (id) => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+
+// Copy buttons
 for (const box of document.querySelectorAll('.cmd')) {
-  const b = document.createElement('button')
-  b.type = 'button'; b.textContent = 'Copy'
+  const b = el('button', { type: 'button', className: 'copy', textContent: 'Copy' })
   b.onclick = async () => {
-    try { await navigator.clipboard.writeText(box.querySelector('code').textContent); b.textContent = 'Copied' } catch { b.textContent = 'Press Ctrl+C' }
-    setTimeout(() => { b.textContent = 'Copy' }, 2000)
+    try { await navigator.clipboard.writeText(box.querySelector('code').textContent); b.textContent = $('live').textContent = 'Copied' } catch { b.textContent = 'Press Ctrl+C' }
+    setTimeout(() => { b.textContent = 'Copy'; $('live').textContent = '' }, 2000)
   }
-  box.append(b)
+  box.prepend(el('div', { className: 'cmd-bar' }, b))
 }
-const list = document.getElementById('versions')
-fetch('versions.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() }).then((rows) => {
-  list.replaceChildren(...rows.map((r) => {
-    const li = document.createElement('li'), v = document.createElement('span'), a = document.createElement('a'), c = document.createElement('code')
-    v.className = 'v'; v.textContent = r.version
-    a.href = r.file; a.textContent = 'Download'
-    c.textContent = 'SHA-256 ' + r.sha256
-    li.append(v, a, ` (${Math.ceil(r.size / 1024)} KB, ${r.date})`, c)
-    return li
+
+// Docker or Kubernetes; the address keeps the choice (#kubernetes)
+const tabs = [...document.querySelectorAll('[role=tab]')]
+function choose(tab, focus) {
+  for (const t of tabs) {
+    t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1
+    $(t.getAttribute('aria-controls')).hidden = t !== tab
+  }
+  if (focus) tab.focus()
+}
+tabs.forEach((t, i) => {
+  const go = (tab, focus) => { choose(tab, focus); history.replaceState(null, '', '#' + tab.getAttribute('aria-controls')) }
+  t.onclick = () => go(t)
+  t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(tabs[(i + 1) % tabs.length], true) } }
+})
+const fromHash = () => { const t = tabs.find((x) => '#' + x.getAttribute('aria-controls') === location.hash); if (t) choose(t) }
+addEventListener('hashchange', fromHash); fromHash()
+
+// The newest version needs no number in the Docker commands
+let newest = ''
+function setVersion(v) {
+  for (const s of document.querySelectorAll('[data-get]')) s.textContent = v && v !== newest ? ' -s -- ' + v : ''
+  for (const s of document.querySelectorAll('[data-helm]')) s.textContent = v ? ' \\\n  --version ' + v : ''
+}
+$('version').onchange = (e) => setVersion(e.target.value)
+
+fetch('versions.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() }).then((list) => {
+  newest = list[0].version
+  $('version').replaceChildren(...list.map((r) => el('option', { value: r.version, textContent: r.version + (r.version === newest ? ' (latest)' : '') })))
+  setVersion(newest)
+  const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  $('rows').replaceChildren(...list.map((r) => {
+    const name = r.file.split('/').pop()
+    return el('tr', {},
+      el('td', {}, r.version, ...(r.version === newest ? [el('span', { className: 'latest', textContent: 'Latest' })] : [])),
+      el('td', { className: 'nw', textContent: day(r.date) }),
+      el('td', { className: 'sha', textContent: r.sha256 }),
+      el('td', { className: 'nw' }, el('a', { className: 'dl', href: r.file, textContent: 'Download' }), ` (${Math.ceil(r.size / 1024)} KB), `, el('a', { href: r.file + '.sha256', textContent: '.sha256', ariaLabel: 'SHA-256 file of ' + name })))
   }))
-}).catch(() => { list.innerHTML = '<li>The list could not be loaded: see <a href="versions.json">versions.json</a>.</li>' })
+}).catch(() => { $('rows').firstElementChild.firstElementChild.textContent = 'The list could not be loaded. See versions.json.' })
 </script>
 </body>
 </html>
