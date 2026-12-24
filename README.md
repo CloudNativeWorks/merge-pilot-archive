@@ -78,7 +78,7 @@ curl -fsSL https://archive.merge-pilot.com/get.sh | bash
 (cd merge-pilot && ./install.sh)
 ```
 
-A given version: `curl -fsSL https://archive.merge-pilot.com/get.sh | bash -s -- 2.1.15`.
+A given version: `curl -fsSL https://archive.merge-pilot.com/get.sh | bash -s -- <version>`.
 
 ## Settings
 

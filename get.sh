@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads Merge Pilot for Docker, checks it and unpacks it into ./merge-pilot:
 #   curl -fsSL https://archive.merge-pilot.com/get.sh | bash                  the newest version
-#   curl -fsSL https://archive.merge-pilot.com/get.sh | bash -s -- 2.1.15     a given one
+#   curl -fsSL https://archive.merge-pilot.com/get.sh | bash -s -- <version>  a given one
 # It installs nothing by itself. Over an existing folder it is the first half of
 # an upgrade: your .env, extra.env, tls/, ca-certs/ and backups/ stay.
 set -euo pipefail

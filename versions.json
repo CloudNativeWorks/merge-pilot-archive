@@ -1,9 +1,9 @@
 [
   {
-    "version": "2.1.15",
+    "version": "2.1.16",
     "date": "2026-12-24",
-    "file": "docker/merge-pilot-docker-2.1.15.tar.gz",
-    "size": 7876,
-    "sha256": "6a7e3841f572b2093a0128edcd391e21ea14e30d3a2481af8495bd4a4058684d"
+    "file": "docker/merge-pilot-docker-2.1.16.tar.gz",
+    "size": 7938,
+    "sha256": "c19400345246bc332c959c6ceec287689ca0af1f7fa0b474f3e22237e25baf85"
   }
 ]
