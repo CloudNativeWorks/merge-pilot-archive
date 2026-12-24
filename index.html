@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Merge Pilot: Docker downloads</title>
+<meta name="description" content="Download Merge Pilot for Docker: every version with its SHA-256, and the commands to install, upgrade and back it up.">
+<link rel="canonical" href="https://archive.merge-pilot.com/">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<style>
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('assets/atkinson-next-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --ground: #f3f5f8; --paper: #fff; --strong: #0b2447; --body: #33435a; --rule: #c9cfdb; --link: #1e5a9a; --action: #d14e00; --field: #092747; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --ground: #0b1a2e; --paper: #0e2038; --strong: #eef2f8; --body: #b9c6d8; --rule: #2a3f5c; --link: #8db7e6; --action: #f08a4b; --field: #061325; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--body); font: 400 17px/1.6 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+header .wrap { display: flex; align-items: center; gap: 10px; padding-block: 20px; }
+header img { width: 32px; height: 32px; }
+header b { color: var(--strong); font-size: 1.15rem; }
+header a:last-child { margin-left: auto; }
+h1 { color: var(--strong); font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 36px 0 12px; }
+h2 { color: var(--strong); font-size: 1.35rem; margin: 44px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 22px; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+code { font: .92em/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.cmd { position: relative; background: var(--field); border-radius: 8px; margin: 0 0 14px; }
+.cmd pre { margin: 0; padding: 18px 84px 18px 18px; overflow-x: auto; color: #e6edf6; }
+.cmd code { overflow-wrap: normal; }
+.cmd button { position: absolute; top: 10px; right: 10px; font: 600 .85rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #fff; background: #23456b; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+@media (max-width: 700px) { .cmd pre { padding: 50px 18px 18px; } }
+.cmd button:hover { background: #2f5a8a; }
+.versions { list-style: none; padding: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+.versions li { padding: 14px 18px; border-top: 1px solid var(--rule); }
+.versions li:first-child { border-top: 0; }
+.versions .v { font-weight: 700; margin-right: 10px; }
+.versions code { display: block; font-size: .8rem; }
+footer { border-top: 1px solid var(--rule); margin-top: 56px; padding: 22px 0 40px; font-size: .95rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/logo-mark.png" alt=""><b>Merge Pilot</b><a href="https://www.merge-pilot.com">www.merge-pilot.com</a></div></header>
+<main class="wrap">
+<h1>Install Merge Pilot with Docker</h1>
+<p>Merge Pilot on one Linux host: the web interface over HTTPS, the backend, and a MongoDB with a password unless you use your own.</p>
+
+<h2>Install</h2>
+<div class="cmd"><pre tabindex="0"><code>curl -fsSL https://archive.merge-pilot.com/get.sh | bash
+cd merge-pilot
+./install.sh --host merge-pilot.example.com</code></pre></div>
+<p>The first command downloads the newest version, checks its SHA-256 and unpacks it. The installer makes the secrets and a certificate, starts Merge Pilot and prints its address. Put the name or IP address of your host in place of <code>merge-pilot.example.com</code>.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A 64-bit Intel or AMD Linux host with 2 CPUs, 4 GB of memory and 30 GB of free disk. The bundled MongoDB needs a CPU with AVX.</li>
+<li>Docker Engine with the Compose plugin 2.24 or newer, and <code>openssl</code>.</li>
+<li>An address your people and your GitLab, GitHub or Jira reach the host at.</li>
+<li>A Merge Pilot license. <a href="https://www.merge-pilot.com/contact">Ask for one</a>.</li>
+</ul>
+
+<h2>Upgrade</h2>
+<p>From the folder that holds <code>merge-pilot</code>. Your settings, certificate and data stay.</p>
+<div class="cmd"><pre tabindex="0"><code>(cd merge-pilot &amp;&amp; ./backup.sh)
+curl -fsSL https://archive.merge-pilot.com/get.sh | bash
+(cd merge-pilot &amp;&amp; ./install.sh)</code></pre></div>
+<p>Your own certificate or MongoDB, backups, proxies and hosts without internet access are in the <a href="https://github.com/CloudNativeWorks/merge-pilot-archive#readme">full guide</a>.</p>
+
+<h2>Kubernetes</h2>
+<p>To run on more than one host, use the Helm chart. This prints its guide:</p>
+<div class="cmd"><pre tabindex="0"><code>helm show readme oci://ghcr.io/cloudnativeworks/charts/merge-pilot</code></pre></div>
+
+<h2>All versions</h2>
+<ul class="versions" id="versions"><li>Loading. The list is also in <a href="versions.json">versions.json</a>.</li></ul>
+</main>
+<footer><div class="wrap">Merge Pilot is a product of CloudNativeWorks. <a href="https://www.merge-pilot.com/contact">Contact</a></div></footer>
+<script>
+for (const box of document.querySelectorAll('.cmd')) {
+  const b = document.createElement('button')
+  b.type = 'button'; b.textContent = 'Copy'
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(box.querySelector('code').textContent); b.textContent = 'Copied' } catch { b.textContent = 'Press Ctrl+C' }
+    setTimeout(() => { b.textContent = 'Copy' }, 2000)
+  }
+  box.append(b)
+}
+const list = document.getElementById('versions')
+fetch('versions.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json() }).then((rows) => {
+  list.replaceChildren(...rows.map((r) => {
+    const li = document.createElement('li'), v = document.createElement('span'), a = document.createElement('a'), c = document.createElement('code')
+    v.className = 'v'; v.textContent = r.version
+    a.href = r.file; a.textContent = 'Download'
+    c.textContent = 'SHA-256 ' + r.sha256
+    li.append(v, a, ` (${Math.ceil(r.size / 1024)} KB, ${r.date})`, c)
+    return li
+  }))
+}).catch(() => { list.innerHTML = '<li>The list could not be loaded: see <a href="versions.json">versions.json</a>.</li>' })
+</script>
+</body>
+</html>
